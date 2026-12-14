@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="3030" viewBox="0 0 1100 3030" role="img" aria-labelledby="title desc"><title id="title">流水线 CPU 字节处理：DataPkg、MaskGen、DataTrunc</title><desc id="desc">用 sh 把 ABCD 写入 1002 地址，再用 lh 与 lhu 读回，逐字节展示地址、掩码、移动及符号扩展。</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#58657b"/></marker></defs><g font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif"><rect x="0" y="0" width="1100" height="3030" rx="0" fill="#f5f7fc" stroke="#f5f7fc"/>
+<text x="30" y="52" font-size="34" fill="#172033" font-weight="700" font-family="sans-serif" text-anchor="start">DataPkg · MaskGen · DataTrunc</text>
+<text x="30" y="91" font-size="23" fill="#58657b" font-weight="500" font-family="sans-serif" text-anchor="start">一个半字的旅程：地址 → 字节位置 → 写入 → 读回</text>
+<rect x="24" y="120" width="1052" height="110" rx="12" fill="#fff" stroke="#dbe2ee"/>
+<text x="42" y="151" font-size="18" fill="#172033" font-weight="400" font-family="sans-serif" text-anchor="start">写入：sh x5, 2(x2)；x2 = 0x1000，x5 = 0x000000000000ABCD</text>
+<text x="42" y="181" font-size="18" fill="#172033" font-weight="400" font-family="sans-serif" text-anchor="start">读回：从同一地址 0x1002 执行 lh 或 lhu。所有十六进制格子均表示 1 字节。</text>
+<text x="42" y="211" font-size="18" fill="#172033" font-weight="400" font-family="sans-serif" text-anchor="start">本例采用小端序：低地址存低有效字节，CD 在前、AB 在后。</text>
+<rect x="24" y="250" width="1052" height="90" rx="12" fill="#eaf1ff" stroke="#c7d9ff"/>
+<text x="42" y="282" font-size="20" fill="#2563eb" font-weight="400" font-family="sans-serif" text-anchor="start">地址 0x1002 = 8 字节块起始地址 0x1000 + 字节偏移 2</text>
+<text x="42" y="314" font-size="20" fill="#2563eb" font-weight="400" font-family="sans-serif" text-anchor="start">addr[2:0] = 010（二进制）= 2；移动位数 = 2 × 8 = 16 位</text>
+<text x="40" y="397" font-size="18" fill="#58657b" font-weight="550" font-family="sans-serif" text-anchor="start">实际字节地址</text>
+<rect x="230" y="362" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="278" y="399" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0x1000</text>
+<rect x="332" y="362" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="380" y="399" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0x1001</text>
+<rect x="434" y="362" width="96" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+<text x="482" y="399" font-size="20" fill="#2563eb" font-weight="700" font-family="monospace" text-anchor="middle">0x1002</text>
+<rect x="536" y="362" width="96" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+<text x="584" y="399" font-size="20" fill="#2563eb" font-weight="700" font-family="monospace" text-anchor="middle">0x1003</text>
+<rect x="638" y="362" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="686" y="399" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0x1004</text>
+<rect x="740" y="362" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="788" y="399" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0x1005</text>
+<rect x="842" y="362" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="890" y="399" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0x1006</text>
+<rect x="944" y="362" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="992" y="399" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0x1007</text>
+<text x="40" y="465" font-size="18" fill="#58657b" font-weight="550" font-family="sans-serif" text-anchor="start">字节通道 i</text>
+<rect x="230" y="430" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="278" y="467" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<rect x="332" y="430" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="380" y="467" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">1</text>
+<rect x="434" y="430" width="96" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+<text x="482" y="467" font-size="20" fill="#2563eb" font-weight="700" font-family="monospace" text-anchor="middle">2</text>
+<rect x="536" y="430" width="96" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+<text x="584" y="467" font-size="20" fill="#2563eb" font-weight="700" font-family="monospace" text-anchor="middle">3</text>
+<rect x="638" y="430" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="686" y="467" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">4</text>
+<rect x="740" y="430" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="788" y="467" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">5</text>
+<rect x="842" y="430" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="890" y="467" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">6</text>
+<rect x="944" y="430" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="992" y="467" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">7</text>
+<text x="40" y="518" font-size="18" fill="#58657b" font-weight="400" font-family="sans-serif" text-anchor="start">下列表格均从左到右按地址递增；64 位十六进制数的高字节则写在左侧。</text>
+<rect x="24" y="550" width="1052" height="54" rx="12" fill="#2563eb" stroke="#2563eb"/>
+<text x="42" y="585" font-size="24" fill="#fff" font-weight="650" font-family="sans-serif" text-anchor="start">①  DataPkg：截取 rs2 的低位，再左移到目标字节通道</text>
+<text x="42" y="639" font-size="18" fill="#172033" font-weight="400" font-family="sans-serif" text-anchor="start">Core / EXE 输入：mem_op = MEM_H；reg_data = idexe_reg.reg_data_2</text>
+<text x="42" y="669" font-size="18" fill="#172033" font-weight="400" font-family="sans-serif" text-anchor="start">dmem_waddr = alu_res_exe = 0x1002；先取 reg_data[15:0] = 0xABCD。</text>
+<text x="40" y="729" font-size="18" fill="#58657b" font-weight="550" font-family="sans-serif" text-anchor="start">移动前的数据</text>
+<rect x="230" y="694" width="96" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+<text x="278" y="731" font-size="20" fill="#2563eb" font-weight="700" font-family="monospace" text-anchor="middle">CD</text>
+<rect x="332" y="694" width="96" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+<text x="380" y="731" font-size="20" fill="#2563eb" font-weight="700" font-family="monospace" text-anchor="middle">AB</text>
+<rect x="434" y="694" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="482" y="731" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="536" y="694" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="584" y="731" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="638" y="694" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="686" y="731" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="740" y="694" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="788" y="731" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="842" y="694" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="890" y="731" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="944" y="694" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="992" y="731" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<path d="M 633 762 V 791" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="660" y="783" font-size="18" fill="#2563eb" font-weight="400" font-family="sans-serif" text-anchor="start">左移 16 位 = 移动 2 个字节</text>
+<text x="40" y="843" font-size="18" fill="#58657b" font-weight="550" font-family="sans-serif" text-anchor="start">输出 dmem_wdata</text>
+<rect x="230" y="808" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="278" y="845" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="332" y="808" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="380" y="845" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="434" y="808" width="96" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+<text x="482" y="845" font-size="20" fill="#2563eb" font-weight="700" font-family="monospace" text-anchor="middle">CD</text>
+<rect x="536" y="808" width="96" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+<text x="584" y="845" font-size="20" fill="#2563eb" font-weight="700" font-family="monospace" text-anchor="middle">AB</text>
+<rect x="638" y="808" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="686" y="845" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="740" y="808" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="788" y="845" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="842" y="808" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="890" y="845" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="944" y="808" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="992" y="845" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="24" y="886" width="1052" height="74" rx="12" fill="#eff6ff" stroke="#c7d9ff"/>
+<text x="42" y="916" font-size="18" fill="#2563eb" font-weight="400" font-family="sans-serif" text-anchor="start">dmem_wdata = 0x00000000ABCD0000</text>
+<text x="42" y="943" font-size="18" fill="#2563eb" font-weight="400" font-family="sans-serif" text-anchor="start">输出中的 00 只是数据位；这些字节是否真正写入，还由 MaskGen 决定。</text>
+<rect x="24" y="995" width="1052" height="54" rx="12" fill="#15803d" stroke="#15803d"/>
+<text x="42" y="1030" font-size="24" fill="#fff" font-weight="650" font-family="sans-serif" text-anchor="start">②  MaskGen：为每个字节通道生成 1 位写使能</text>
+<text x="42" y="1084" font-size="18" fill="#172033" font-weight="400" font-family="sans-serif" text-anchor="start">sh 要写 2 字节：基础掩码 0000_0011，左移字节偏移 2 → 0000_1100。</text>
+<text x="42" y="1114" font-size="18" fill="#172033" font-weight="400" font-family="sans-serif" text-anchor="start">二进制掩码按 bit 7 → bit 0 书写；下表为了对应地址，按 bit 0 → bit 7 展开。</text>
+<text x="40" y="1175" font-size="18" fill="#58657b" font-weight="550" font-family="sans-serif" text-anchor="start">掩码按通道展开</text>
+<rect x="230" y="1140" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="278" y="1177" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<rect x="332" y="1140" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="380" y="1177" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<rect x="434" y="1140" width="96" height="58" rx="6" fill="#eff6ff" stroke="#15803d"/>
+<text x="482" y="1177" font-size="20" fill="#15803d" font-weight="700" font-family="monospace" text-anchor="middle">1</text>
+<rect x="536" y="1140" width="96" height="58" rx="6" fill="#eff6ff" stroke="#15803d"/>
+<text x="584" y="1177" font-size="20" fill="#15803d" font-weight="700" font-family="monospace" text-anchor="middle">1</text>
+<rect x="638" y="1140" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="686" y="1177" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<rect x="740" y="1140" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="788" y="1177" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<rect x="842" y="1140" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="890" y="1177" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<rect x="944" y="1140" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="992" y="1177" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<text x="42" y="1237" font-size="19" fill="#15803d" font-weight="600" font-family="sans-serif" text-anchor="start">mask[i] = 1：允许改第 i 字节；mask[i] = 0：保留该字节原来的值。</text>
+<rect x="24" y="1280" width="1052" height="54" rx="12" fill="#c2410c" stroke="#c2410c"/>
+<text x="42" y="1315" font-size="24" fill="#fff" font-weight="650" font-family="sans-serif" text-anchor="start">③  内存：将 DataPkg 数据与 MaskGen 掩码逐字节配对</text>
+<text x="40" y="1390" font-size="18" fill="#58657b" font-weight="550" font-family="sans-serif" text-anchor="start">写入前的内存</text>
+<rect x="230" y="1355" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="278" y="1392" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">88</text>
+<rect x="332" y="1355" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="380" y="1392" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">77</text>
+<rect x="434" y="1355" width="96" height="58" rx="6" fill="#eff6ff" stroke="#c2410c"/>
+<text x="482" y="1392" font-size="20" fill="#c2410c" font-weight="700" font-family="monospace" text-anchor="middle">66</text>
+<rect x="536" y="1355" width="96" height="58" rx="6" fill="#eff6ff" stroke="#c2410c"/>
+<text x="584" y="1392" font-size="20" fill="#c2410c" font-weight="700" font-family="monospace" text-anchor="middle">55</text>
+<rect x="638" y="1355" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="686" y="1392" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">44</text>
+<rect x="740" y="1355" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="788" y="1392" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">33</text>
+<rect x="842" y="1355" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="890" y="1392" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">22</text>
+<rect x="944" y="1355" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="992" y="1392" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">11</text>
+<text x="40" y="1459" font-size="18" fill="#58657b" font-weight="550" font-family="sans-serif" text-anchor="start">待写数据 wdata</text>
+<rect x="230" y="1424" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="278" y="1461" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="332" y="1424" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="380" y="1461" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="434" y="1424" width="96" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+<text x="482" y="1461" font-size="20" fill="#2563eb" font-weight="700" font-family="monospace" text-anchor="middle">CD</text>
+<rect x="536" y="1424" width="96" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+<text x="584" y="1461" font-size="20" fill="#2563eb" font-weight="700" font-family="monospace" text-anchor="middle">AB</text>
+<rect x="638" y="1424" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="686" y="1461" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="740" y="1424" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="788" y="1461" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="842" y="1424" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="890" y="1461" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="944" y="1424" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="992" y="1461" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<text x="40" y="1528" font-size="18" fill="#58657b" font-weight="550" font-family="sans-serif" text-anchor="start">写入许可 wmask</text>
+<rect x="230" y="1493" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="278" y="1530" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<rect x="332" y="1493" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="380" y="1530" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<rect x="434" y="1493" width="96" height="58" rx="6" fill="#eff6ff" stroke="#15803d"/>
+<text x="482" y="1530" font-size="20" fill="#15803d" font-weight="700" font-family="monospace" text-anchor="middle">1</text>
+<rect x="536" y="1493" width="96" height="58" rx="6" fill="#eff6ff" stroke="#15803d"/>
+<text x="584" y="1530" font-size="20" fill="#15803d" font-weight="700" font-family="monospace" text-anchor="middle">1</text>
+<rect x="638" y="1493" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="686" y="1530" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<rect x="740" y="1493" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="788" y="1530" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<rect x="842" y="1493" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="890" y="1530" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<rect x="944" y="1493" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="992" y="1530" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">0</text>
+<path d="M 633 1558 V 1586" fill="none" stroke="#c2410c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="40" y="1635" font-size="18" fill="#58657b" font-weight="550" font-family="sans-serif" text-anchor="start">写入后的内存</text>
+<rect x="230" y="1600" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="278" y="1637" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">88</text>
+<rect x="332" y="1600" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="380" y="1637" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">77</text>
+<rect x="434" y="1600" width="96" height="58" rx="6" fill="#eff6ff" stroke="#c2410c"/>
+<text x="482" y="1637" font-size="20" fill="#c2410c" font-weight="700" font-family="monospace" text-anchor="middle">CD</text>
+<rect x="536" y="1600" width="96" height="58" rx="6" fill="#eff6ff" stroke="#c2410c"/>
+<text x="584" y="1637" font-size="20" fill="#c2410c" font-weight="700" font-family="monospace" text-anchor="middle">AB</text>
+<rect x="638" y="1600" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="686" y="1637" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">44</text>
+<rect x="740" y="1600" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="788" y="1637" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">33</text>
+<rect x="842" y="1600" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="890" y="1637" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">22</text>
+<rect x="944" y="1600" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="992" y="1637" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">11</text>
+<text x="42" y="1702" font-size="19" fill="#c2410c" font-weight="400" font-family="sans-serif" text-anchor="start">64 位数值：0x1122334455667788 → 0x11223344ABCD7788</text>
+<text x="42" y="1733" font-size="19" fill="#c2410c" font-weight="400" font-family="sans-serif" text-anchor="start">只改地址 0x1002、0x1003；其余六个字节保持原样。</text>
+<rect x="24" y="1780" width="1052" height="54" rx="12" fill="#7c3aed" stroke="#7c3aed"/>
+<text x="42" y="1815" font-size="24" fill="#fff" font-weight="650" font-family="sans-serif" text-anchor="start">④  DataTrunc：按地址右移，截取，再扩展到 64 位</text>
+<text x="42" y="1869" font-size="18" fill="#172033" font-weight="400" font-family="sans-serif" text-anchor="start">随后读取 0x1002：dmem_rdata = 0x11223344ABCD7788。</text>
+<text x="42" y="1899" font-size="18" fill="#172033" font-weight="400" font-family="sans-serif" text-anchor="start">Core / MEM 输入：mem_op 和地址来自 exemem_reg，与当前内存回复对应。</text>
+<text x="40" y="1960" font-size="18" fill="#58657b" font-weight="550" font-family="sans-serif" text-anchor="start">内存返回 8 字节</text>
+<rect x="230" y="1925" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="278" y="1962" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">88</text>
+<rect x="332" y="1925" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="380" y="1962" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">77</text>
+<rect x="434" y="1925" width="96" height="58" rx="6" fill="#eff6ff" stroke="#7c3aed"/>
+<text x="482" y="1962" font-size="20" fill="#7c3aed" font-weight="700" font-family="monospace" text-anchor="middle">CD</text>
+<rect x="536" y="1925" width="96" height="58" rx="6" fill="#eff6ff" stroke="#7c3aed"/>
+<text x="584" y="1962" font-size="20" fill="#7c3aed" font-weight="700" font-family="monospace" text-anchor="middle">AB</text>
+<rect x="638" y="1925" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="686" y="1962" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">44</text>
+<rect x="740" y="1925" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="788" y="1962" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">33</text>
+<rect x="842" y="1925" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="890" y="1962" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">22</text>
+<rect x="944" y="1925" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="992" y="1962" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">11</text>
+<path d="M 633 1992 V 2023" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="660" y="2013" font-size="18" fill="#7c3aed" font-weight="400" font-family="sans-serif" text-anchor="start">右移 16 位</text>
+<text x="40" y="2075" font-size="18" fill="#58657b" font-weight="550" font-family="sans-serif" text-anchor="start">shifted_data</text>
+<rect x="230" y="2040" width="96" height="58" rx="6" fill="#eff6ff" stroke="#7c3aed"/>
+<text x="278" y="2077" font-size="20" fill="#7c3aed" font-weight="700" font-family="monospace" text-anchor="middle">CD</text>
+<rect x="332" y="2040" width="96" height="58" rx="6" fill="#eff6ff" stroke="#7c3aed"/>
+<text x="380" y="2077" font-size="20" fill="#7c3aed" font-weight="700" font-family="monospace" text-anchor="middle">AB</text>
+<rect x="434" y="2040" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="482" y="2077" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">44</text>
+<rect x="536" y="2040" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="584" y="2077" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">33</text>
+<rect x="638" y="2040" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="686" y="2077" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">22</text>
+<rect x="740" y="2040" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="788" y="2077" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">11</text>
+<rect x="842" y="2040" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="890" y="2077" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<rect x="944" y="2040" width="96" height="58" rx="6" fill="#fff" stroke="#dbe2ee"/>
+<text x="992" y="2077" font-size="20" fill="#172033" font-weight="400" font-family="monospace" text-anchor="middle">00</text>
+<text x="42" y="2140" font-size="19" fill="#7c3aed" font-weight="400" font-family="sans-serif" text-anchor="start">shifted_data = 0x000011223344ABCD；取低 16 位，得到 0xABCD。</text>
+<text x="42" y="2171" font-size="19" fill="#7c3aed" font-weight="400" font-family="sans-serif" text-anchor="start">0xABCD 的 bit 15 = 1：lh 复制符号位，lhu 高位补零。</text>
+<rect x="24" y="2210" width="518" height="118" rx="12" fill="#f3edff" stroke="#d6c5fa"/>
+<text x="42" y="2244" font-size="19" fill="#7c3aed" font-weight="400" font-family="sans-serif" text-anchor="start">lh / MEM_H：符号扩展</text>
+<text x="42" y="2276" font-size="19" fill="#7c3aed" font-weight="400" font-family="sans-serif" text-anchor="start">高 48 位复制 bit 15 = 1</text>
+<text x="42" y="2308" font-size="19" fill="#7c3aed" font-weight="400" font-family="sans-serif" text-anchor="start">read_data = 0xFFFFFFFFFFFFABCD</text>
+<rect x="558" y="2210" width="518" height="118" rx="12" fill="#edf9f0" stroke="#bddfc4"/>
+<text x="576" y="2244" font-size="19" fill="#15803d" font-weight="400" font-family="sans-serif" text-anchor="start">lhu / MEM_UH：零扩展</text>
+<text x="576" y="2276" font-size="19" fill="#15803d" font-weight="400" font-family="sans-serif" text-anchor="start">高 48 位全部补 0</text>
+<text x="576" y="2308" font-size="19" fill="#15803d" font-weight="400" font-family="sans-serif" text-anchor="start">read_data = 0x000000000000ABCD</text>
+<rect x="24" y="2370" width="1052" height="54" rx="12" fill="#172033" stroke="#172033"/>
+<text x="42" y="2405" font-size="24" fill="#fff" font-weight="650" font-family="sans-serif" text-anchor="start">⑤  Core.sv 中的实际连接与阶段</text>
+<rect x="105" y="2450" width="890" height="62" rx="12" fill="#eaf1ff" stroke="#dbe2ee"/>
+<text x="550" y="2489" font-size="19" fill="#172033" font-weight="500" font-family="sans-serif" text-anchor="middle">EXE：ALU 算地址 rs1 + imm</text>
+<path d="M 550 2514 V 2532" fill="none" stroke="#58657b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="105" y="2538" width="890" height="62" rx="12" fill="#eaf6ec" stroke="#dbe2ee"/>
+<text x="550" y="2577" font-size="19" fill="#172033" font-weight="500" font-family="sans-serif" text-anchor="middle">store：DataPkg(rs2, 地址) + MaskGen(宽度, 地址)</text>
+<path d="M 550 2602 V 2620" fill="none" stroke="#58657b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="105" y="2626" width="890" height="62" rx="12" fill="#fff2e8" stroke="#dbe2ee"/>
+<text x="550" y="2665" font-size="19" fill="#172033" font-weight="500" font-family="sans-serif" text-anchor="middle">dmem_ift 写入：waddr + wdata + wmask</text>
+<path d="M 550 2690 V 2708" fill="none" stroke="#58657b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="105" y="2714" width="890" height="62" rx="12" fill="#eff6ff" stroke="#dbe2ee"/>
+<text x="550" y="2753" font-size="19" fill="#172033" font-weight="500" font-family="sans-serif" text-anchor="middle">后续 load：EXE 发读请求 → MEM 收到 64 位数据</text>
+<path d="M 550 2778 V 2796" fill="none" stroke="#58657b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="105" y="2802" width="890" height="62" rx="12" fill="#f3edff" stroke="#dbe2ee"/>
+<text x="550" y="2841" font-size="19" fill="#172033" font-weight="500" font-family="sans-serif" text-anchor="middle">MEM：DataTrunc 右移 / 截取 / 扩展 → MEM/WB → WB 写回</text>
+<text x="40" y="2930" font-size="17" fill="#58657b" font-weight="400" font-family="sans-serif" text-anchor="start">本图示例均为自然对齐、未跨 8 字节边界的访问。写请求还需满足 valid &amp; we_mem。</text>
+<text x="40" y="2961" font-size="16" fill="#58657b" font-weight="400" font-family="sans-serif" text-anchor="start">对应源码：src/project/submit/{DataPkg,MaskGen,DataTrunc}.sv；图示数据来自当前代码的计算规则。</text></g></svg>

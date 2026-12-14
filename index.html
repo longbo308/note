@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#4b6448">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>小唐的学习笔记</title>
+  <link rel="icon" href="assets/book.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="ui.css">
+  <script src="appearance.js"></script>
+  <script src="theme.js"></script>
+  <script src="assets/icons.js" defer></script>
+  <script src="library.js" defer></script>
+  <script src="quiz.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-nav" href="#content">跳到正文</a>
+<header class="site-header">
+  <div class="wrap top-line">
+    <button class="icon-btn show-menu" aria-label="打开课程目录" title="课程目录" data-action="menu" aria-controls="left" aria-expanded="false"><span data-icon="menu"></span></button>
+    <a href="#/home" class="brand" aria-label="返回笔记总览"><img src="assets/book.svg" alt="" width="37" height="37"><span id="site-name">小唐的学习笔记</span></a>
+    <div class="header-controls">
+      <button class="search-trigger" data-action="search" title="搜索笔记 (Ctrl K)" aria-label="搜索笔记"><span data-icon="search"></span><span>搜索笔记…</span><kbd>Ctrl K</kbd></button>
+      <button class="icon-btn" id="theme-button" data-action="theme" title="主题设置" aria-label="主题设置"><span data-icon="palette"></span></button>
+      <button class="icon-btn" id="mode-switch" data-action="mode" title="切换夜间模式" aria-label="切换夜间模式"><span data-icon="moon"></span></button>
+      <span class="bar-divider"></span>
+      <!-- 布局参考 https://github.com/howjul/note -->
+      <a id="source" class="github" href="https://github.com/longbo308/note" target="_blank" rel="noopener noreferrer" title="查看本站仓库 longbo308/note" aria-label="在 GitHub 查看本站仓库 longbo308/note"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.55v-2.17c-3.25.7-3.94-1.38-3.94-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.74 1.27 3.41.97.1-.76.4-1.27.74-1.56-2.6-.3-5.33-1.3-5.33-5.78 0-1.28.46-2.33 1.2-3.15-.12-.29-.52-1.48.11-3.09 0 0 .98-.31 3.22 1.2a11 11 0 0 1 5.85 0c2.23-1.51 3.21-1.2 3.21-1.2.64 1.61.24 2.8.12 3.09.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.48-5.35 5.77.42.37.8 1.08.8 2.18v3.17c0 .31.21.67.81.55A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span><span data-icon="arrow-up-right"></span></a>
+    </div>
+  </div>
+  <nav class="wrap tabs" aria-label="主要导航">
+    <a href="#/home" data-tab="home"><span data-icon="book-open"></span>课程笔记</a>
+    <a href="#/review" data-tab="review"><span data-icon="zap"></span>期末速查</a>
+    <a href="#/practice" data-tab="practice"><span data-icon="list-checks"></span>自测练习</a>
+    <a href="#/tools" data-tab="tools"><span data-icon="terminal"></span>工具手册</a>
+    <a href="#/saved" data-tab="saved"><span data-icon="bookmark"></span>我的收藏</a>
+  </nav>
+  <div class="reading-line" aria-hidden="true"></div>
+</header>
+<div id="shade" hidden></div>
+<div class="wrap layout">
+  <aside id="left" aria-label="课程目录" class="rail">
+    <div class="rail-head"><h2>课程目录</h2><button class="icon-btn" data-action="collapse" title="展开全部课程" aria-label="展开全部课程"><span data-icon="chevrons-up-down"></span></button><button class="icon-btn drawer-close" data-action="close-rails" aria-label="关闭课程目录"><span data-icon="x"></span></button></div>
+    <nav id="tree"></nav>
+  </aside>
+  <main id="content" tabindex="-1"><noscript>请在浏览器中启用 JavaScript，加载本地笔记。</noscript></main>
+  <aside id="right" aria-label="本页目录" class="rail">
+    <div class="rail-head"><h2><span data-icon="list"></span>本页目录</h2><button class="icon-btn drawer-close" data-action="close-rails" aria-label="关闭本页目录"><span data-icon="x"></span></button></div>
+    <nav id="toc" aria-label="本页章节"></nav>
+    <div class="rail-actions">
+      <button data-action="focus" title="切换专注阅读 (F)"><span data-icon="maximize"></span>专注阅读</button>
+      <button data-action="theme"><span data-icon="palette"></span>主题设置</button>
+    </div>
+  </aside>
+</div>
+<button id="toc-toggle" class="floating" aria-label="打开本页目录" title="本页目录" data-action="toc" aria-controls="right" aria-expanded="false"><span data-icon="list"></span></button>
+<button id="to-top" class="floating" aria-label="回到顶部" title="回到顶部" data-action="top" hidden><span data-icon="arrow-up"></span></button>
+<button id="leave-focus" title="退出专注阅读 (Esc)" class="floating" data-action="focus"><span data-icon="minimize"></span>退出专注</button>
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="dialog-head">
+    <h2 id="settings-title"><span data-icon="palette"></span>主题设置</h2>
+    <button class="icon-btn" data-close aria-label="关闭主题设置"><span data-icon="x"></span></button>
+  </div>
+  <div class="settings-body">
+    <section>
+      <h3>显示模式</h3>
+      <div id="modes" class="segmented">
+        <button data-mode="light"><span data-icon="sun"></span>日间</button>
+        <button data-mode="dark"><span data-icon="moon"></span>夜间</button>
+        <button data-mode="system"><span data-icon="monitor"></span>跟随系统</button>
+      </div>
+    </section>
+    <section>
+      <h3>主题配色</h3>
+      <div id="themes"></div>
+    </section>
+    <section>
+      <h3>自定义颜色 <small id="custom-mode"></small></h3>
+      <div id="colors"></div>
+      <p id="contrast-warning" role="status" hidden></p>
+    </section>
+    <section>
+      <h3>阅读排版</h3>
+      <label class="select-row"><span>正文字体</span><select id="font">
+        <option value="serif">宋体 · 衬线</option><option value="sans">黑体 · 无衬线</option><option value="kai">楷体 · 手写</option>
+      </select></label>
+      <div id="sliders"></div>
+    </section>
+    <section class="site-options">
+      <h3>站点外观</h3>
+      <label class="select-row"><span>网站名称</span><input id="brand-name" type="text" maxlength="26" placeholder="小唐的学习笔记"></label>
+      <label class="select-row"><span>总览插画</span><input type="checkbox" id="art-switch"></label>
+      <div class="theme-files"><button data-action="export"><span data-icon="download"></span>导出主题</button><button data-action="import"><span data-icon="upload"></span>导入主题</button></div>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+      <p class="import-status" role="status"></p>
+    </section>
+  </div>
+  <div class="settings-footer"><button class="plain-btn" data-action="reset"><span data-icon="rotate-ccw"></span>恢复默认</button><button class="primary" data-close>完成</button></div>
+</dialog>
+<dialog id="search" aria-label="搜索全部笔记">
+  <div class="search-head"><span data-icon="search"></span><input type="search" id="query" placeholder="搜索课程、笔记或正文…" autocomplete="off" spellcheck="false" aria-label="搜索课程、笔记或正文"><button data-close class="close-search" aria-label="关闭搜索"><kbd>Esc</kbd></button></div>
+  <div class="search-meta"><span id="search-info" role="status"></span><select id="filter-course" aria-label="按课程筛选"></select></div>
+  <div id="results"></div>
+  <div class="search-foot"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-actions">
+    <button class="icon-btn" data-action="smaller" aria-label="缩小"><span data-icon="zoom-out"></span></button>
+    <button class="icon-btn" data-action="larger" aria-label="放大"><span data-icon="zoom-in"></span></button>
+    <button class="icon-btn" data-close aria-label="关闭图片预览"><span data-icon="x"></span></button>
+  </div>
+  <div id="image-wrap"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
