@@ -1,3 +1,18 @@
+/* Website updates */
+#update-dialog{width:min(465px,94vw);max-height:88dvh;margin:auto;font-size:14px;line-height:1.7}
+#update-dialog p{margin:0 0 10px;color:var(--muted)}
+#update-dialog #update-status{font-weight:600;color:var(--ink)}
+#update-dialog :is(section,details){border-top:1px solid var(--line);margin-top:18px;padding-top:15px}
+#update-dialog summary{cursor:pointer;font-weight:600;margin-bottom:6px}
+#update-dialog a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.update-row{display:flex;gap:9px;flex-wrap:wrap}
+.update-row button{padding:8px 14px;background:var(--selected);color:var(--accent);border-radius:8px;font-weight:600}
+.update-row button:hover{box-shadow:inset 0 0 0 1px currentColor}
+#update-dialog :is(#publish-site,#reload-version){background:var(--accent);color:var(--on-accent)}
+#job-log{padding:12px;border-radius:8px;background:var(--shade);max-height:28dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 var(--sans)}
+@media(min-width:861px){#update-button{width:auto;padding:0 9px;font-size:14px;gap:5px}}
+@media(max-width:860px){#update-button span{display:none}}
+@media(max-width:390px){.header-controls #mode-switch{display:none}}
 /* Search, appearance, and reading controls */
 dialog{background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:0;border-radius:13px;box-shadow:0 14px 64px #1122112b}
 dialog::backdrop{background:rgba(23,28,24,.34);backdrop-filter:blur(1.5px)}

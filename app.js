@@ -496,4 +496,68 @@
   addEventListener('hashchange',()=>navigate());
   history.scrollRestoration='manual';
   navigate(true);
+  const updates=$('#update-dialog'), status=$('#update-status'), reload=$('#reload-version');
+  const local=location.origin==='http://127.0.0.1:4179';
+  const offline=location.protocol==='file:';
+  $('#update-version').textContent=notes.length+' 篇笔记 · 版本 '+version;
+  $('#check-version').hidden=offline;
+  reload.onclick=()=>{
+    const target=new URL(location.href);
+    target.search='v='+Date.now();
+    location.replace(target);
+  };
+  $('#check-version').onclick=async()=>{
+    $('#check-version').disabled=true;
+    status.textContent='正在检查笔记版本…';
+    try{
+      const res=await fetch('library.js?check='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(15000)});
+      if(!res.ok)throw Error();
+      const data=JSON.parse((await res.text()).trim().slice('window.NOTE_LIBRARY='.length,-1));
+      if(!data.version)throw Error();
+      reload.hidden=data.version===version;
+      status.textContent=reload.hidden?'已是最新版本。':'发现新版，共 '+data.notes.length+' 篇笔记。';
+    }catch{status.textContent='检查失败，请确认网络或本地服务正常后重试。'}
+    finally{$('#check-version').disabled=false}
+  };
+  let poll,requesting=false;
+  async function job(action='status'){
+    if(requesting)return;
+    clearTimeout(poll);
+    requesting=true;
+    const buttons=updates.querySelectorAll('button:not([data-close])');
+    buttons.forEach(b=>b.disabled=true);
+    let running=false;
+    try{
+      const res=await fetch('/manage/'+action,{method:action==='status'?'GET':'POST',headers:{'X-Notebook':'manage'},signal:AbortSignal.timeout(10000)});
+      if(!res.ok&&res.status!==409)throw Error();
+      const state=await res.json();
+      $('#local-controls').hidden=false;
+      $('#manage-help').hidden=true;
+      running=state.phase==='running';
+      const live=state.mode==='publish', done=state.phase==='done';
+      $('#visit-site').hidden=!(live&&done);
+      status.textContent=({idle:'本机服务已连接。',running:live?'正在发布，请保持服务窗口开启…':'正在生成本地预览…',failed:'更新未完成，请查看更新记录。',done:live?'已发布并通过线上验证。':'预览已生成，请查看变更记录。'})[state.phase];
+      const log=$('#job-log'),details=$('#job-details');
+      details.hidden=!state.log;
+      if(log.textContent!==state.log){
+        log.textContent=state.log;details.open=true;log.scrollTop=log.scrollHeight;
+      }
+      if(done)reload.hidden=false;
+      if(running&&updates.open)poll=setTimeout(()=>job(),1000);
+    }catch{
+      status.textContent='无法连接本机管理服务，请重新启动「本地预览.cmd」。';
+      $('#local-controls').hidden=true;$('#manage-help').hidden=false;
+    }finally{requesting=false;buttons.forEach(b=>b.disabled=running)}
+  }
+  $('#generate-local').onclick=()=>job('preview');
+  $('#publish-site').onclick=()=>{
+    if(confirm('确认将当前收录的笔记、配图和搜索索引发布到公开网站？已移出的笔记也会从新版中移除。'))job('publish');
+  };
+  $('#update-button').onclick=()=>{
+    closeRails();updates.showModal();
+    if(local)job();
+    else if(offline)status.textContent='离线文件可通过本机管理页更新。';
+    else $('#check-version').click();
+  };
+  if(local&&new URLSearchParams(location.search).has('manage'))$('#update-button').click();
 })();

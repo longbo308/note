@@ -6,19 +6,19 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#4b6448">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>小唐的学习笔记</title>
   <link rel="icon" href="assets/book.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/katex.min.css">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="reader.css">
-  <link rel="stylesheet" href="ui.css">
-  <script src="appearance.js"></script>
-  <script src="theme.js"></script>
-  <script src="assets/icons.js" defer></script>
-  <script src="library.js" defer></script>
-  <script src="quiz.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="assets/katex.min.css?v=79010c0cd1">
+  <link rel="stylesheet" href="style.css?v=79010c0cd1">
+  <link rel="stylesheet" href="reader.css?v=79010c0cd1">
+  <link rel="stylesheet" href="ui.css?v=79010c0cd1">
+  <script src="appearance.js?v=79010c0cd1"></script>
+  <script src="theme.js?v=79010c0cd1"></script>
+  <script src="assets/icons.js?v=79010c0cd1" defer></script>
+  <script src="library.js?v=79010c0cd1" defer></script>
+  <script src="quiz.js?v=79010c0cd1" defer></script>
+  <script src="app.js?v=79010c0cd1" defer></script>
 </head>
 <body>
 <a class="skip-nav" href="#content">跳到正文</a>
@@ -28,6 +28,7 @@
     <a href="#/home" class="brand" aria-label="返回笔记总览"><img src="assets/book.svg" alt="" width="37" height="37"><span id="site-name">小唐的学习笔记</span></a>
     <div class="header-controls">
       <button class="search-trigger" data-action="search" title="搜索笔记 (Ctrl K)" aria-label="搜索笔记"><span data-icon="search"></span><span>搜索笔记…</span><kbd>Ctrl K</kbd></button>
+      <button class="icon-btn" id="update-button" title="网站更新" aria-label="网站更新" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15-6l3 3m-6 0h6V2M21 13a9 9 0 0 1-15 6l-3-3m6 0H3v6"/></svg><span>更新</span></button>
       <button class="icon-btn" id="theme-button" data-action="theme" title="主题设置" aria-label="主题设置"><span data-icon="palette"></span></button>
       <button class="icon-btn" id="mode-switch" data-action="mode" title="切换夜间模式" aria-label="切换夜间模式"><span data-icon="moon"></span></button>
       <span class="bar-divider"></span>
@@ -63,6 +64,29 @@
 <button id="toc-toggle" class="floating" aria-label="打开本页目录" title="本页目录" data-action="toc" aria-controls="right" aria-expanded="false"><span data-icon="list"></span></button>
 <button id="to-top" class="floating" aria-label="回到顶部" title="回到顶部" data-action="top" hidden><span data-icon="arrow-up"></span></button>
 <button id="leave-focus" title="退出专注阅读 (Esc)" class="floating" data-action="focus"><span data-icon="minimize"></span>退出专注</button>
+<dialog id="update-dialog" aria-labelledby="update-title">
+  <div class="dialog-head"><h2 id="update-title">网站更新</h2><button class="icon-btn" data-close aria-label="关闭网站更新"><span data-icon="x"></span></button></div>
+  <div class="settings-body">
+    <p id="update-version"></p>
+    <p id="update-status" role="status"></p>
+    <div class="update-row">
+      <button id="check-version">检查新版</button>
+      <button id="reload-version" hidden>加载新版</button>
+    </div>
+    <section id="local-controls" hidden>
+      <h3>本机管理</h3>
+      <p>重新生成后可查看笔记变动。发布会再次读取已保存的笔记，并同步到公开仓库 longbo308/note。</p>
+      <div class="update-row"><button id="generate-local">重新生成预览</button><button id="publish-site">发布到 GitHub</button></div>
+      <details id="job-details" hidden><summary>更新记录</summary><pre id="job-log"></pre></details>
+      <a id="visit-site" href="https://longbo308.github.io/note/" target="_blank" rel="noopener" hidden>查看线上网站 ↗</a>
+    </section>
+    <details id="manage-help">
+      <summary>站主管理</summary>
+      <p>在存有笔记库的电脑上双击「本地预览.cmd」，保持窗口开启，再进入本机管理页生成或发布笔记。</p>
+      <a href="http://127.0.0.1:4179/?manage" target="_blank" rel="noopener noreferrer">打开本机管理页 ↗</a>
+    </details>
+  </div>
+</dialog>
 <dialog id="settings" aria-labelledby="settings-title">
   <div class="dialog-head">
     <h2 id="settings-title"><span data-icon="palette"></span>主题设置</h2>
